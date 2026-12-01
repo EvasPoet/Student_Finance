@@ -1,0 +1,38 @@
+import datetime
+
+def Menu():
+    print("Welcome to the finance management system!")
+    print("1. Log spend")
+    print("2. Show budget")
+    print("3. Show stats")
+    print("4. Manage values")
+    print("5. Exit")
+    choice = input()
+    match choice:
+        case "1":
+            LogSpend()
+        case "2":
+            ShowBudget()
+        case "3":
+            ShowStats()
+        case "4":
+            ManageValues()
+        case "5":
+            exit()
+        case _:
+            print("Invalid choice. Please try again.")
+            Menu()
+
+def LogSpend():
+    pass
+def ShowBudget():
+    pass
+
+def ShowStats():
+    pass
+
+def ManageValues():
+    pass
+
+
+Menu()
