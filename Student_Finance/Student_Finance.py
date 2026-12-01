@@ -25,12 +25,14 @@ def Menu():
 
 def LogSpend():
     pass
+
 def ShowBudget():
     pass
 
 def ShowStats():
     pass
 
+    print("Hello world")
 def ManageValues():
     pass
 
