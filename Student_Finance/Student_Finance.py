@@ -1,4 +1,5 @@
-import datetime
+from datetime import datetime
+from pathlib import Path
 
 def Menu():
     print("Welcome to the finance management system!")
@@ -23,18 +24,21 @@ def Menu():
             print("Invalid choice. Please try again.")
             Menu()
 
-def LogSpend():
-    pass
+def LogSpend(): 
+    log("Log spend function called.")
 
 def ShowBudget():
     pass
 
 def ShowStats():
     pass
-
-    print("Hello world")
 def ManageValues():
     pass
+
+def log(message):
+    time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open("Spend_Log.txt", "a") as log_file:
+        log_file.write(f"[{time}]" ": " f"{message}\n")
 
 
 Menu()
