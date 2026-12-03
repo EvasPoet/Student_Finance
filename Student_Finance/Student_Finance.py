@@ -37,6 +37,10 @@ def LogSpend():
         spendAmount = float(input("Enter the amount spent, in pounds and pence: "))
         AmountToWrite = TotalMoney - spendAmount
         Values1.write(str(AmountToWrite))
+    print(f"Spend of £{spendAmount}0 logged. Total money remaining: £{AmountToWrite}0")
+
+    StringToLog = "£" + str(spendAmount) + "0"
+    log(StringToLog)
     return
 
 def readTotalMoney():
@@ -55,6 +59,6 @@ def ManageValues():
 def log(message):
     time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with open("Spend_Log.txt", "a") as log_file:
-        log_file.write(f"[{time}], " ": " f"{message}\n")
+        log_file.write(f"[{time}] " ": " f"{message}\n")
 
 Menu()
