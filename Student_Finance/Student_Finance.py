@@ -1,6 +1,7 @@
 from datetime import datetime
 from pathlib import Path
 import os
+import csv
 
 def Menu():
 
@@ -16,7 +17,6 @@ def Menu():
     match choice:
         case "1":
             LogSpend()
-            readTotalMoney()
         case "2":
             ShowBudget()
         case "3":
@@ -32,21 +32,21 @@ def Menu():
 # Values stores, in order, total money remaining, 
 
 def LogSpend(): 
-    # amount = float(input("Enter the amount spent, in pounds and pence: "))
     with open("Values.txt", "w") as Values1:
-        Values1.write("1000.00")
+        spendAmount = float(input("Enter the amount spent, in pounds and pence: "))
+        AmountToWrite = spendAmount - readTotalMoney()
+        Values1.write(str(spendAmount))
     return
 
 def readTotalMoney():
-    file = open("Values.txt", "r")
-    totalMoney = float(file.read())
-    file.close()
-    print(totalMoney)
-    return totalMoney
+    with open("Values.txt", "r") as Values:
+        total_money = float(Values.read())
+    print(f"Total money remaining: £{total_money:.2f}")
+    return total_money
+1
 
 def ShowBudget():
     pass
-
 def ShowStats():
     pass
 def ManageValues():
@@ -56,6 +56,5 @@ def log(message):
     time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with open("Spend_Log.txt", "a") as log_file:
         log_file.write(f"[{time}], " ": " f"{message}\n")
-
 
 Menu()
