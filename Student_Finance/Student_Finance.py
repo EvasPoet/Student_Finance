@@ -32,18 +32,18 @@ def Menu():
 # Values stores, in order, total money remaining, 
 
 def LogSpend(): 
+    TotalMoney = readTotalMoney()
     with open("Values.txt", "w") as Values1:
         spendAmount = float(input("Enter the amount spent, in pounds and pence: "))
-        AmountToWrite = spendAmount - readTotalMoney()
-        Values1.write(str(spendAmount))
+        AmountToWrite = TotalMoney - spendAmount
+        Values1.write(str(AmountToWrite))
     return
 
 def readTotalMoney():
     with open("Values.txt", "r") as Values:
         total_money = float(Values.read())
-    print(f"Total money remaining: £{total_money:.2f}")
     return total_money
-1
+
 
 def ShowBudget():
     pass
